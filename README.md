@@ -259,8 +259,22 @@ images/
 ├── philosophy/      # 1 photo — "Our Philosophy" section
 ├── portfolio/         # up to 12 shown — "Selected Pieces" gallery
 ├── instagram/          # "Follow Our Work" — loads 20 at a time, "Load more" for the rest
-└── branding/             # og-image.jpg — not a gallery, just the social-share asset
+├── branding/             # og-image.jpg — not a gallery, just the social-share asset
+└── portfolio-video.mp4, portfolio-video.webm, portfolio-video-poster.jpg
+                            # 360° showcase video below "Selected Pieces" — not part
+                            # of the manifest/gallery system (see below), just three
+                            # static files referenced directly in index.html
 ```
+
+The 360° video autoplays (muted, looped) only once scrolled into view, and
+pauses when scrolled away, using the same `IntersectionObserver` pattern
+as the rest of the site. It ships as compressed WebM + MP4 (~300–530KB
+each) rather than a GIF — a GIF of the same source clip came out to
+~10MB for noticeably worse quality (limited 256-color palette, visible
+banding on the diamonds), while `<video>` uses real video compression.
+Browsers pick whichever of the two `<source>` tags they support, in
+order. To replace the clip, re-export both formats and the poster frame
+at the same filenames — no manifest or script involved.
 
 Each gallery folder has its own `manifest.json` (e.g.
 `images/portfolio/manifest.json`) listing the images inside it, generated

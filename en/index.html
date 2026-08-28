@@ -387,6 +387,16 @@
   @media(max-width:640px){ .m-item{ flex:0 1 100%; max-width:420px; } }
   .m-item img{ width:100%; aspect-ratio:1/1; object-fit:cover; display:block; filter:grayscale(15%); transition:transform 1s var(--ease), filter .5s; }
   .m-item:hover img{ transform:scale(1.05); filter:grayscale(0%); }
+  .portfolio-video{ text-align:center; margin-top:44px; }
+  .portfolio-video .video-caption{
+    display:block; font-size:11px; letter-spacing:0.24em; text-transform:uppercase;
+    color:var(--champagne); margin-bottom:18px;
+  }
+  .video-frame{
+    max-width:480px; margin:0 auto; border:1px solid var(--line-light);
+    background:var(--black); overflow:hidden;
+  }
+  .video-frame video{ width:100%; height:auto; display:block; aspect-ratio:700/384; }
   .m-item .facet-glint{
     position:absolute; inset:0;
     background:linear-gradient(115deg, transparent 40%, rgba(216,198,161,.35) 50%, transparent 60%);
@@ -630,6 +640,15 @@
 </div>
 <p class="portfolio-note reveal" data-en="Selected pieces from our atelier." data-sk="Vybrané kúsky z našej dielne.">Selected pieces from our atelier.</p>
 <div aria-live="polite" class="masonry reveal" id="portfolioGrid"></div>
+<div class="portfolio-video reveal">
+<span class="video-caption" data-en="360° View" data-sk="360° pohľad">360° View</span>
+<div class="video-frame">
+<video aria-label="Leroy Diamonds — diamantový tenisový náramok, otočenie o 360°" id="portfolioVideo" loop="" muted="" playsinline="" poster="../images/portfolio-video-poster.jpg" preload="none">
+<source src="../images/portfolio-video.webm" type="video/webm"/>
+<source src="../images/portfolio-video.mp4" type="video/mp4"/>
+</video>
+</div>
+</div>
 </div>
 </section>
 <section class="process" id="process">
@@ -1001,6 +1020,26 @@
   renderPhilosophy();
   renderPortfolio();
   renderInstagram();
+
+  // ---------- PORTFOLIO VIDEO (lazy load + autoplay when visible) ----------
+  const portfolioVideo = document.getElementById('portfolioVideo');
+  if(portfolioVideo){
+    let videoSourcesLoaded = false;
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          if(!videoSourcesLoaded){
+            portfolioVideo.load(); // preload="none" — only fetch once actually scrolled to
+            videoSourcesLoaded = true;
+          }
+          portfolioVideo.play().catch(() => { /* autoplay blocked — poster stays visible */ });
+        } else {
+          portfolioVideo.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    videoObserver.observe(portfolioVideo);
+  }
 
   // ---------- MOBILE NAV ----------
   const menuBtn = document.getElementById('menuBtn');

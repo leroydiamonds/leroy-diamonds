@@ -177,15 +177,17 @@ def main():
         if href and href.startswith(RELATIVE_ASSET_PREFIXES):
             link["href"] = "../" + href
 
-    # 5b) Any static <img src="images/...​"> written directly in the HTML
-    #     (as opposed to images inserted at runtime by the gallery JS,
-    #     which are handled separately in step 7 below) also needs the
-    #     "../" depth prefix — e.g. the Puncový úrad badge in the
-    #     "Difference" section.
-    for img in soup.find_all("img"):
-        src = img.get("src")
-        if src and src.startswith("images/"):
-            img["src"] = "../" + src
+    # 5b) Any static media reference written directly in the HTML with a
+    #     relative "images/..." path — <img src>, <video poster>, or
+    #     <source src> (as opposed to images inserted at runtime by the
+    #     gallery JS, which are handled separately in step 7 below) —
+    #     needs the "../" depth prefix. Covers things like the Puncový
+    #     úrad badge and the portfolio showcase video/poster.
+    for tag, attr in [("img", "src"), ("video", "poster"), ("source", "src")]:
+        for el in soup.find_all(tag):
+            val = el.get(attr)
+            if val and val.startswith("images/"):
+                el[attr] = "../" + val
 
     # 6) The remembered-language redirect script: on index.html this
     #    only needs to handle "saved == en" (go down into en/); the en/
