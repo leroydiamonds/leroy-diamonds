@@ -102,10 +102,18 @@ def main():
     if meta_desc:
         meta_desc["content"] = DESCRIPTION_EN
 
+    # Determine the site's base URL (e.g. "https://leroydiamonds.com")
+    # from index.html's own canonical tag, instead of hardcoding the
+    # domain here — that way this script never goes stale again if the
+    # domain changes; update it once in index.html and rerun this script.
+    canonical = soup.find("link", attrs={"rel": "canonical"})
+    base_url = canonical["href"].rstrip("/") if canonical else "https://leroydiamonds.com"
+    en_url = f"{base_url}/en/"
+
     for prop, value in [
         ("og:title", TITLE_EN),
         ("og:description", DESCRIPTION_EN),
-        ("og:url", "https://leroydiamonds.sk/en/"),
+        ("og:url", en_url),
         ("og:locale", "en_US"),
     ]:
         tag = soup.find("meta", attrs={"property": prop})
@@ -123,9 +131,8 @@ def main():
         if tag:
             tag["content"] = value
 
-    canonical = soup.find("link", attrs={"rel": "canonical"})
     if canonical:
-        canonical["href"] = "https://leroydiamonds.sk/en/"
+        canonical["href"] = en_url
 
     lang_meta = soup.find("meta", attrs={"name": "language"})
     if lang_meta:
@@ -137,9 +144,13 @@ def main():
             "Klenotnícky ateliér v Bratislave. Ručne vyrábané diamantové "
             "šperky, zásnubné prstene a šperky na mieru.",
             JSONLD_DESCRIPTION_EN,
-        ).replace(
-            '"url": "https://leroydiamonds.sk/"',
-            '"url": "https://leroydiamonds.sk/en/"',
+        )
+        # Swap the JSON-LD "url" value (whatever domain it currently
+        # holds) for the /en/ variant of that same domain.
+        jsonld.string = re.sub(
+            r'"url":\s*"https://[^"]+/"',
+            f'"url": "{en_url}"',
+            jsonld.string,
         )
 
     # 4) Flip the active SK/EN switch state + fix the switch's own hrefs.
@@ -165,6 +176,16 @@ def main():
         href = link.get("href")
         if href and href.startswith(RELATIVE_ASSET_PREFIXES):
             link["href"] = "../" + href
+
+    # 5b) Any static <img src="images/...​"> written directly in the HTML
+    #     (as opposed to images inserted at runtime by the gallery JS,
+    #     which are handled separately in step 7 below) also needs the
+    #     "../" depth prefix — e.g. the Puncový úrad badge in the
+    #     "Difference" section.
+    for img in soup.find_all("img"):
+        src = img.get("src")
+        if src and src.startswith("images/"):
+            img["src"] = "../" + src
 
     # 6) The remembered-language redirect script: on index.html this
     #    only needs to handle "saved == en" (go down into en/); the en/

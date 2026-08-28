@@ -2,27 +2,63 @@
   "images": [
     {
       "file": "portfolio-01.jpg",
-      "alt": "Leroy Diamonds — marquise diamond halo ring"
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 01",
+      "en": "Portfolio 01"
     },
     {
       "file": "portfolio-02.jpg",
-      "alt": "Leroy Diamonds — diamond tennis bracelet"
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 02",
+      "en": "Portfolio 02"
     },
     {
       "file": "portfolio-03.jpg",
-      "alt": "Leroy Diamonds — rose motif ring"
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 03",
+      "en": "Portfolio 03"
     },
     {
       "file": "portfolio-04.jpg",
-      "alt": "Leroy Diamonds — solitaire twist ring"
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 04",
+      "en": "Portfolio 04"
     },
     {
       "file": "portfolio-05.jpg",
-      "alt": "Leroy Diamonds — claddagh ring"
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 05",
+      "en": "Portfolio 05"
     },
     {
       "file": "portfolio-06.jpg",
-      "alt": "Leroy Diamonds — rose motif ring, detail"
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 06",
+      "en": "Portfolio 06"
+    },
+    {
+      "file": "portfolio-07.jpg",
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 07",
+      "en": "Portfolio 07"
+    },
+    {
+      "file": "portfolio-08.jpg",
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 08",
+      "en": "Portfolio 08"
+    },
+    {
+      "file": "portfolio-09.jpg",
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 09",
+      "en": "Portfolio 09"
+    },
+    {
+      "file": "portfolio-10.jpg",
+      "alt": "Leroy Diamonds — diamond engagement ring",
+      "sk": "Portfolio 10",
+      "en": "Portfolio 10"
     }
   ]
 }

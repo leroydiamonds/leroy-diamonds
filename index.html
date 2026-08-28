@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- ===== Google Analytics (GA4) ===== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4KWBCFK7TC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4KWBCFK7TC');
+</script>
+
 <!-- ===== Google Search Console verification =====
      Replace the content value below with the real verification code from
      https://search.google.com/search-console (Settings → Ownership
@@ -18,22 +27,22 @@
 <meta name="author" content="Leroy Diamonds s. r. o.">
 <meta name="robots" content="index, follow">
 <meta name="language" content="Slovak">
-<link rel="canonical" href="https://leroydiamonds.sk/">
+<link rel="canonical" href="https://leroydiamonds.com/">
 
 <!-- ===== hreflang — this page (sk) has a dedicated English twin at /en/ =====
      Both files list all three variants; x-default points to the Slovak
      version since that is the primary market / default audience. -->
-<link rel="alternate" hreflang="sk" href="https://leroydiamonds.sk/">
-<link rel="alternate" hreflang="en" href="https://leroydiamonds.sk/en/">
-<link rel="alternate" hreflang="x-default" href="https://leroydiamonds.sk/">
+<link rel="alternate" hreflang="sk" href="https://leroydiamonds.com/">
+<link rel="alternate" hreflang="en" href="https://leroydiamonds.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://leroydiamonds.com/">
 
 <!-- ===== Open Graph (Facebook, LinkedIn, etc.) ===== -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://leroydiamonds.sk/">
+<meta property="og:url" content="https://leroydiamonds.com/">
 <meta property="og:site_name" content="Leroy Diamonds">
 <meta property="og:title" content="Leroy Diamonds — Klenotníctvo Bratislava | Šperky na mieru">
 <meta property="og:description" content="Ručne vyrábané diamantové šperky a šperky na mieru zo srdca Bratislavy. Certifikované diamanty, doživotný servis.">
-<meta property="og:image" content="https://leroydiamonds.sk/images/branding/og-image.jpg">
+<meta property="og:image" content="https://leroydiamonds.com/images/branding/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="sk_SK">
@@ -43,7 +52,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Leroy Diamonds — Klenotníctvo Bratislava">
 <meta name="twitter:description" content="Ručne vyrábané diamantové šperky a šperky na mieru zo srdca Bratislavy.">
-<meta name="twitter:image" content="https://leroydiamonds.sk/images/branding/og-image.jpg">
+<meta name="twitter:image" content="https://leroydiamonds.com/images/branding/og-image.jpg">
 
 <!-- ===== Favicon (custom Leroy Diamonds diamond mark) ===== -->
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -64,8 +73,8 @@
   "@context": "https://schema.org",
   "@type": "JewelryStore",
   "name": "Leroy Diamonds",
-  "image": "https://leroydiamonds.sk/images/branding/og-image.jpg",
-  "url": "https://leroydiamonds.sk/",
+  "image": "https://leroydiamonds.com/images/branding/og-image.jpg",
+  "url": "https://leroydiamonds.com/",
   "telephone": "+421-XXX-XXX-XXX",
   "priceRange": "€€€",
   "address": {
@@ -113,7 +122,7 @@
     --ease: cubic-bezier(.22,.61,.36,1);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; min-width:320px; overflow-x:hidden;}
   body{
     background:var(--ivory);
     color:var(--black);
@@ -121,6 +130,7 @@
     font-weight:300;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
+    min-width:320px;
   }
   img{max-width:100%; display:block;}
   a{color:inherit; text-decoration:none;}
@@ -135,6 +145,7 @@
   }
   .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
   @media(max-width:640px){ .wrap{padding:0 20px;} }
+  @media(max-width:360px){ .wrap{padding:0 14px;} }
 
   /* ---------- FACET DIVIDER (signature element) ---------- */
   .facet-divider{
@@ -159,7 +170,7 @@
     padding:16px 0;
     border-bottom:1px solid var(--line-dark);
   }
-  header .bar{ display:flex; align-items:center; justify-content:space-between; }
+  header .bar{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .logo{
     font-family:'Cormorant Garamond', serif;
     font-size:22px;
@@ -167,8 +178,16 @@
     color:var(--ivory);
     font-weight:500;
     text-align:center;
+    flex-shrink:0;
+    white-space:nowrap;
   }
   .logo span{ color:var(--champagne); }
+  @media(max-width:480px){
+    .logo{ font-size:15px; letter-spacing:0.1em; }
+  }
+  @media(max-width:360px){
+    .logo{ font-size:13px; letter-spacing:0.06em; }
+  }
   nav.primary-nav{ display:flex; gap:34px; }
   nav.primary-nav a{
     font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
@@ -179,8 +198,10 @@
     transition:width .35s var(--ease);
   }
   nav.primary-nav a:hover::after{ width:100%; }
+  .header-right{ display:flex; align-items:center; gap:18px; flex-shrink:0; }
   .nav-icon-btn{
-    width:38px; height:38px; border:1px solid var(--line-dark); border-radius:50%;
+    width:38px; height:38px; min-width:38px; min-height:38px; flex-shrink:0;
+    border:1px solid var(--line-dark); border-radius:50%;
     display:flex; align-items:center; justify-content:center; color:var(--ivory); cursor:pointer;
     background:transparent;
   }
@@ -189,11 +210,21 @@
     nav.primary-nav{ display:none; }
     .menu-toggle{ display:flex; }
   }
+  @media(max-width:480px){
+    .header-right{ gap:12px; }
+    .nav-icon-btn{ width:34px; height:34px; min-width:34px; min-height:34px; }
+  }
+  @media(max-width:360px){
+    .header-right{ gap:8px; }
+    .nav-icon-btn{ width:30px; height:30px; min-width:30px; min-height:30px; }
+    .lang-switch{ font-size:10px; gap:6px; }
+  }
 
   /* ---------- LANG SWITCH ---------- */
   .lang-switch{
     display:flex; align-items:center; gap:8px;
     font-size:11px; letter-spacing:0.16em;
+    flex-shrink:0; white-space:nowrap;
   }
   .lang-switch button, .lang-switch a{
     background:none; border:none; cursor:pointer;
@@ -208,6 +239,32 @@
   .lang-switch button.active, .lang-switch a.active{ color:var(--champagne-light); }
   .lang-switch button.active::after, .lang-switch a.active::after{ width:100%; }
   .lang-switch .sep{ color:var(--line-dark); font-size:10px; }
+
+  /* ---------- MOBILE NAV OVERLAY ---------- */
+  .mobile-nav{
+    position:fixed; inset:0; z-index:200; background:var(--black);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .4s var(--ease), visibility 0s linear .4s;
+  }
+  .mobile-nav.open{
+    opacity:1; visibility:visible; pointer-events:auto;
+    transition:opacity .4s var(--ease), visibility 0s linear 0s;
+  }
+  .mobile-nav-close{
+    position:absolute; top:26px; right:24px;
+    width:42px; height:42px; min-width:42px; min-height:42px; flex-shrink:0;
+    border:1px solid var(--line-dark); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:transparent; color:var(--ivory); cursor:pointer;
+  }
+  .mobile-nav-links{ display:flex; flex-direction:column; align-items:center; gap:30px; }
+  .mobile-nav-links a{
+    font-family:'Cormorant Garamond', serif; font-size:30px; font-weight:300;
+    color:var(--ivory); letter-spacing:0.03em; transition:color .3s;
+  }
+  .mobile-nav-links a:hover{ color:var(--champagne-light); }
+  body.nav-open{ overflow:hidden; }
 
   /* ---------- HERO ---------- */
   .hero{
@@ -329,14 +386,16 @@
     max-width:560px; margin:-38px auto 56px; font-style:italic; font-family:'Cormorant Garamond', serif; font-size:16px;
   }
   .masonry{
-    columns:3 260px; column-gap:18px;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:18px;
   }
-  @media(max-width:640px){ .masonry{ columns:1 260px; } }
   .m-item{
-    break-inside:avoid; margin-bottom:18px; position:relative; overflow:hidden; cursor:pointer;
+    flex:0 1 calc(33.333% - 12px); max-width:360px;
+    position:relative; overflow:hidden; cursor:pointer;
     background:var(--black);
   }
-  .m-item img{ width:100%; display:block; filter:grayscale(15%); transition:transform 1s var(--ease), filter .5s; }
+  @media(max-width:900px){ .m-item{ flex:0 1 calc(50% - 9px); } }
+  @media(max-width:640px){ .m-item{ flex:0 1 100%; max-width:420px; } }
+  .m-item img{ width:100%; aspect-ratio:1/1; object-fit:cover; display:block; filter:grayscale(15%); transition:transform 1s var(--ease), filter .5s; }
   .m-item:hover img{ transform:scale(1.05); filter:grayscale(0%); }
   .m-item .facet-glint{
     position:absolute; inset:0;
@@ -386,6 +445,20 @@
   .why-item svg{ margin-bottom:22px; }
   .why-item h3{ font-family:'Cormorant Garamond', serif; font-size:24px; font-weight:500; margin-bottom:12px; }
   .why-item p{ color:var(--stone); font-size:14px; line-height:1.75; }
+  .why-registration{
+    background:var(--black); padding:36px 24px;
+    display:flex; align-items:center; justify-content:center; gap:22px;
+    flex-wrap:wrap; text-align:center;
+  }
+  .why-registration img{ height:30px; width:auto; flex-shrink:0; }
+  .why-registration .reg-text{ color:var(--bone); font-size:13px; line-height:1.6; }
+  .why-registration .reg-text b{ color:var(--ivory); font-weight:500; }
+  .why-registration a{
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--champagne);
+    border-bottom:1px solid var(--champagne); padding-bottom:2px; transition:color .3s, border-color .3s;
+    white-space:nowrap;
+  }
+  .why-registration a:hover{ color:var(--champagne-light); border-color:var(--champagne-light); }
 
   /* ---------- INSTAGRAM ---------- */
   .insta{ background:var(--ivory); padding-top:0; }
@@ -405,22 +478,40 @@
   .gallery-empty{ text-align:center; color:var(--stone); font-size:13px; padding:20px 0; }
 
   /* ---------- CONTACT ---------- */
-  .contact{ background:var(--black); }
+  .contact{ background:var(--black); padding:70px 0; }
+  @media(max-width:640px){ .contact{ padding:56px 0; } }
   .contact .section-head h2{ color:var(--ivory); }
   .contact-grid{ max-width:640px; margin:0 auto; }
   .contact-info{ text-align:center; }
-  .info-row{ justify-content:center; }
   .contact-info .eyebrow{ display:block; margin-bottom:18px; }
   .contact-info h3{ font-family:'Cormorant Garamond', serif; color:var(--ivory); font-size:30px; font-weight:400; margin-bottom:26px; }
-  .info-row{ display:flex; gap:16px; margin-bottom:22px; color:var(--bone); font-size:14px; line-height:1.7; }
-  .info-row svg{ flex-shrink:0; margin-top:2px; color:var(--champagne); }
+  .contact-details{
+    display:inline-flex; flex-direction:column; align-items:flex-start;
+    gap:16px; text-align:left;
+  }
+  .info-row{ display:flex; align-items:center; gap:16px; color:var(--bone); font-size:14px; line-height:1.7; }
+  .info-row svg{ flex-shrink:0; width:16px; height:16px; color:var(--champagne); }
   .info-row a{ transition:color .3s; }
   .info-row a:hover{ color:var(--champagne-light); }
+  .phone-copy{
+    background:none; border:none; padding:0; margin:0; cursor:pointer;
+    font-family:'Josefin Sans', sans-serif; font-size:14px; color:inherit;
+    border-bottom:1px dotted var(--stone); transition:color .3s, border-color .3s;
+  }
+  .phone-copy:hover{ color:var(--champagne-light); border-color:var(--champagne-light); }
+  .copy-feedback{
+    display:inline-block; margin-left:10px; font-size:11px; letter-spacing:0.06em;
+    color:var(--champagne-light); opacity:0; transform:translateY(-2px);
+    transition:opacity .3s var(--ease), transform .3s var(--ease);
+    pointer-events:none;
+  }
+  .copy-feedback.show{ opacity:1; transform:translateY(0); }
 
   /* ---------- FOOTER ---------- */
   footer{ background:var(--black); border-top:1px solid var(--line-dark); padding:70px 0 30px; }
   .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:56px; }
-  @media(max-width:760px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:760px){ .footer-grid{ grid-template-columns:1fr 1fr; gap:32px; } }
+  @media(max-width:480px){ .footer-grid{ grid-template-columns:1fr; gap:30px; } }
   .footer-brand .logo{ text-align:left; margin-bottom:16px; }
   .footer-brand p{ color:var(--stone); font-size:13px; line-height:1.8; max-width:260px; }
   .footer-col h4{ font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--champagne); margin-bottom:20px; }
@@ -461,16 +552,31 @@
       <a href="#portfolio" data-sk="Tvorba" data-en="Our Work">Tvorba</a>
       <a href="#contact" data-sk="Kontakt" data-en="Contact">Kontakt</a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Jazyk / Language">
-      <a href="./" class="lang-btn active" data-lang-btn="sk" aria-current="page">SK</a>
-      <span class="sep">/</span>
-      <a href="en/" class="lang-btn" data-lang-btn="en">EN</a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Jazyk / Language">
+        <a href="./" class="lang-btn active" data-lang-btn="sk" aria-current="page">SK</a>
+        <span class="sep">/</span>
+        <a href="en/" class="lang-btn" data-lang-btn="en">EN</a>
+      </div>
+      <a href="#contact" class="nav-icon-btn" aria-label="Kontakt" style="display:flex;">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 3.5L7 8L13 3.5" stroke="currentColor" stroke-width="1"/><rect x="1" y="1.5" width="12" height="9" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
     </div>
-    <a href="#contact" class="nav-icon-btn" aria-label="Kontakt" style="display:flex;">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 3.5L7 8L13 3.5" stroke="currentColor" stroke-width="1"/><rect x="1" y="1.5" width="12" height="9" stroke="currentColor" stroke-width="1"/></svg>
-    </a>
   </div>
 </header>
+
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <button class="mobile-nav-close" id="mobileNavClose" aria-label="Zavrieť menu">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2L16 16M16 2L2 16" stroke="currentColor" stroke-width="1"/></svg>
+  </button>
+  <nav class="mobile-nav-links">
+    <a href="#about" data-sk="O nás" data-en="About">O nás</a>
+    <a href="#approach" data-sk="Šperky" data-en="Jewelry">Šperky</a>
+    <a href="#process" data-sk="Na mieru" data-en="Custom">Na mieru</a>
+    <a href="#portfolio" data-sk="Tvorba" data-en="Our Work">Tvorba</a>
+    <a href="#contact" data-sk="Kontakt" data-en="Contact">Kontakt</a>
+  </nav>
+</div>
 
 <section class="hero" id="top">
   <div class="hero-bg" id="heroBg"></div>
@@ -572,7 +678,7 @@
         <div class="step-line"></div>
         <div class="step-body">
           <h3 class="serif" data-sk="Výber diamantu a kameňov" data-en="Selecting the Diamond & Stones">Výber diamantu a kameňov</h3>
-          <p data-sk="Spoločne vyberieme certifikovaný diamant alebo drahokam presne podľa vašich kritérií — brúsu, farby aj čistoty." data-en="Together we select a certified diamond or gemstone to your exact criteria — cut, color, and clarity.">Spoločne vyberieme certifikovaný diamant alebo drahokam presne podľa vašich kritérií — brúsu, farby aj čistoty.</p>
+          <p data-sk="Spoločne vyberieme certifikovaný diamant alebo drahokam presne podľa vašich kritérií — brusu, farby aj čistoty." data-en="Together we select a certified diamond or gemstone to your exact criteria — cut, color, and clarity.">Spoločne vyberieme certifikovaný diamant alebo drahokam presne podľa vašich kritérií — brusu, farby aj čistoty.</p>
         </div>
       </div>
       <div class="step reveal">
@@ -627,6 +733,11 @@
       <p data-sk="Bez veľkoobchodných prirážok klenotníckych reťazcov získate rovnaký — často vyšší — štandard kvality za cenu, ktorá dáva zmysel." data-en="Without retail-chain markups, you get the same — often higher — standard of quality, at a price that makes sense.">Bez veľkoobchodných prirážok klenotníckych reťazcov získate rovnaký — často vyšší — štandard kvality za cenu, ktorá dáva zmysel.</p>
     </div>
   </div>
+  <div class="why-registration reveal">
+    <img src="images/branding/puncovy-urad-logo.png" alt="Puncový úrad Slovenskej republiky">
+    <span class="reg-text" data-sk="Sme oficiálne registrovaní na Puncovom úrade Slovenskej republiky — <b>evidenčné číslo 4765</b>." data-en="We are officially registered with the Assay Office of the Slovak Republic — <b>registration number 4765</b>.">Sme oficiálne registrovaní na Puncovom úrade Slovenskej republiky — <b>evidenčné číslo 4765</b>.</span>
+    <a href="https://puncovyurad.sk/register-podnikatelov-evidovanych-na-puncovom-urade/" target="_blank" rel="noopener" data-sk="Overiť v registri →" data-en="Verify in Registry →">Overiť v registri →</a>
+  </div>
 </section>
 
 <section class="insta">
@@ -653,13 +764,22 @@
         <span class="eyebrow" data-sk="Ateliér" data-en="Atelier">Ateliér</span>
         <h3 class="serif" data-sk="Ozvite sa nám" data-en="Reach Out to Us">Ozvite sa nám</h3>
         <p style="color:var(--bone); font-size:14px; line-height:1.75; max-width:420px; margin:0 auto 30px;" data-sk="Nemáme verejnú predajňu — každý šperk vzniká výhradne na objednávku, v úzkej spolupráci s vami." data-en="We don't have a public showroom — every piece is made exclusively to order, in close collaboration with you.">Nemáme verejnú predajňu — každý šperk vzniká výhradne na objednávku, v úzkej spolupráci s vami.</p>
-        <div class="info-row">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 3.5L8 8.5L15 3.5" stroke="currentColor" stroke-width="1"/><rect x="1" y="2" width="14" height="11" stroke="currentColor" stroke-width="1"/></svg>
-          <span><a href="mailto:info@leroydiamonds.sk">info@leroydiamonds.sk</a></span>
-        </div>
-        <div class="info-row">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L5.5 2L7 6L5 7.5C5.8 9.3 7.2 10.7 9 11.5L10.5 9.5L14.5 11V14.5C14.5 15.05 14 15.5 13.5 15.5C6.6 15.5 1 9.9 1 3C1 2.5 1.5 2 2 2Z" stroke="currentColor" stroke-width="1"/></svg>
-          <span>+421 XXX XXX XXX <em style="opacity:.6; font-style:normal;" data-sk="(doplniť reálny kontakt)" data-en="(to be added)">(doplniť reálny kontakt)</em></span>
+        <div class="contact-details">
+          <div class="info-row">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 3.5L8 8.5L15 3.5" stroke="currentColor" stroke-width="1"/><rect x="1" y="2" width="14" height="11" stroke="currentColor" stroke-width="1"/></svg>
+            <span><a href="mailto:info@leroydiamonds.com">info@leroydiamonds.com</a></span>
+          </div>
+          <div class="info-row">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L5.5 2L7 6L5 7.5C5.8 9.3 7.2 10.7 9 11.5L10.5 9.5L14.5 11V14.5C14.5 15.05 14 15.5 13.5 15.5C6.6 15.5 1 9.9 1 3C1 2.5 1.5 2 2 2Z" stroke="currentColor" stroke-width="1"/></svg>
+            <span>
+              <a href="tel:+421948071611" class="phone-copy" data-phone="+421 948 071 611" aria-label="Zavolať alebo skopírovať telefónne číslo">+421 948 071 611</a>
+              <span class="copy-feedback" data-sk="Skopírované ✓" data-en="Copied ✓">Skopírované ✓</span>
+            </span>
+          </div>
+          <div class="info-row">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="2.5" width="13" height="11" rx="1" stroke="currentColor" stroke-width="1"/><path d="M1.5 5.5H14.5" stroke="currentColor" stroke-width="1"/><path d="M4.5 1.5V4M11.5 1.5V4" stroke="currentColor" stroke-width="1"/></svg>
+            <span><a href="https://calendly.com/leroydiamonds" target="_blank" rel="noopener" data-sk="Rezervovať si konzultáciu →" data-en="Book a Consultation →">Rezervovať si konzultáciu →</a></span>
+          </div>
         </div>
       </div>
     </div>
@@ -679,7 +799,7 @@
           <a href="https://www.instagram.com/leroydiamonds/" target="_blank" rel="noopener" aria-label="Instagram">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="11" height="11" rx="3" stroke="currentColor"/><circle cx="7" cy="7" r="2.7" stroke="currentColor"/><circle cx="10.3" cy="3.8" r="0.6" fill="currentColor"/></svg>
           </a>
-          <a href="#" aria-label="TikTok" title="TikTok — doplniť reálny odkaz">
+          <a href="https://www.tiktok.com/@leroydiamonds" target="_blank" rel="noopener" aria-label="TikTok">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8 1.5C8.3 2.6 9.1 3.4 10.2 3.6V5.2C9.4 5.2 8.7 4.9 8 4.5V8.7C8 10.4 6.7 11.8 5 11.8C3.3 11.8 2 10.4 2 8.7C2 7 3.3 5.6 5 5.6C5.2 5.6 5.4 5.6 5.6 5.7V7.3C5.4 7.2 5.2 7.2 5 7.2C4.2 7.2 3.5 7.9 3.5 8.7C3.5 9.5 4.2 10.2 5 10.2C5.8 10.2 6.5 9.6 6.5 8.7V1.5H8Z" fill="currentColor"/></svg>
           </a>
         </div>
@@ -700,7 +820,7 @@
       </div>
       <div class="footer-col">
         <h4 data-sk="Kontakt" data-en="Contact">Kontakt</h4>
-        <a href="mailto:info@leroydiamonds.sk">info@leroydiamonds.sk</a>
+        <a href="mailto:info@leroydiamonds.com">info@leroydiamonds.com</a>
         <a href="#contact" data-sk="Napísať dopyt" data-en="Send an Inquiry">Napísať dopyt</a>
         <a href="https://www.instagram.com/leroydiamonds/" target="_blank" rel="noopener">Instagram</a>
       </div>
@@ -708,8 +828,8 @@
     <div class="footer-bottom">
       <p data-sk="© 2026 Leroy Diamonds s. r. o. Všetky práva vyhradené." data-en="© 2026 Leroy Diamonds s. r. o. All rights reserved.">© 2026 Leroy Diamonds s. r. o. Všetky práva vyhradené.</p>
       <div class="legal">
-        <a href="#" data-sk="Obchodné podmienky" data-en="Terms & Conditions">Obchodné podmienky</a>
-        <a href="#" data-sk="Ochrana osobných údajov" data-en="Privacy Policy">Ochrana osobných údajov</a>
+        <a href="terms.html" data-sk="Obchodné podmienky" data-en="Terms & Conditions">Obchodné podmienky</a>
+        <a href="privacy.html" data-sk="Ochrana osobných údajov" data-en="Privacy Policy">Ochrana osobných údajov</a>
       </div>
     </div>
   </div>
@@ -798,7 +918,7 @@
   // order, and Instagram paginates through everything via "Load more"
   // instead of a hard cap. See README → "Photo galleries" for the exact
   // numbers and how to change them.
-  const INSTAGRAM_PAGE_SIZE = 10;
+  const INSTAGRAM_PAGE_SIZE = 20;
   const PORTFOLIO_MAX = 12;
 
   function reapplyLang(){
@@ -903,6 +1023,62 @@
   renderPhilosophy();
   renderPortfolio();
   renderInstagram();
+
+  // ---------- MOBILE NAV ----------
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileNavClose = document.getElementById('mobileNavClose');
+  function openMobileNav(){
+    mobileNav.classList.add('open');
+    mobileNav.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nav-open');
+  }
+  function closeMobileNav(){
+    mobileNav.classList.remove('open');
+    mobileNav.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+  }
+  if(menuBtn && mobileNav && mobileNavClose){
+    menuBtn.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') closeMobileNav();
+    });
+  }
+
+  // ---------- CLICK-TO-COPY PHONE NUMBER ----------
+  document.querySelectorAll('.phone-copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const number = btn.getAttribute('data-phone') || btn.textContent.trim();
+      const feedback = btn.parentElement.querySelector('.copy-feedback');
+      let copied = false;
+      try{
+        if(navigator.clipboard && window.isSecureContext){
+          await navigator.clipboard.writeText(number);
+          copied = true;
+        }
+      }catch(err){ /* fall through to legacy method below */ }
+      if(!copied){
+        try{
+          const tmp = document.createElement('textarea');
+          tmp.value = number;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+          copied = true;
+        }catch(err){ /* clipboard unavailable — silently ignore */ }
+      }
+      if(copied && feedback){
+        feedback.classList.add('show');
+        clearTimeout(feedback._hideTimer);
+        feedback._hideTimer = setTimeout(() => feedback.classList.remove('show'), 1800);
+      }
+    });
+  });
 </script>
 
 </body>
