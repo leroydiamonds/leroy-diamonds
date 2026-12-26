@@ -94,7 +94,7 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <header>
   <div class="bar">
-    <a href="{home_href}" class="logo">LEROY<span> &#9670; </span>DIAMONDS</a>
+    <a href="{home_href}" class="logo">LEROY DIAMONDS</a>
     <div class="lang-switch">
       <a href="{lang_self_href}" class="active">{lang_self_label}</a>
       <span class="sep">/</span>
