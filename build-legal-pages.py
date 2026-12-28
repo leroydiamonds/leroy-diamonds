@@ -44,9 +44,9 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="{description}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{canonical}">
-<link rel="icon" type="image/svg+xml" href="{favicon_prefix}favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="{favicon_prefix}favicon-32.png">
-<link rel="shortcut icon" href="{favicon_prefix}favicon.ico">
+<link rel="icon" type="image/svg+xml" href="{favicon_prefix}favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="{favicon_prefix}favicon-32.png?v=2">
+<link rel="shortcut icon" href="{favicon_prefix}favicon.ico?v=2">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
