@@ -406,20 +406,30 @@
   .about-stats div span{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--stone); }
 
   /* ---------- CATEGORIES ---------- */
-  .approach{ background:var(--black); }
-  .approach .section-head h2, .approach .section-head p{ color:var(--ivory); }
-  .approach .section-head p{ color:var(--bone); }
-  .approach-points{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:48px;
-    max-width:900px; margin:56px auto 0; text-align:center;
+  .approach{ background:var(--black); overflow:hidden; }
+  .approach-grid{ display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.72fr); gap:20px; align-items:center; }
+  .approach-head h2{ color:var(--ivory); font-weight:400; font-size:clamp(32px,2.7vw,40px); line-height:1.08; margin:18px 0 0; }
+  .approach-head h2 span{ display:block; }
+  .approach-head p{ color:var(--bone); font-size:16px; line-height:1.65; margin-top:20px; max-width:420px; }
+  .approach-ring{ text-align:center; }
+  .lamp{ position:relative; background:var(--black); --x:62%; --y:30%; --s:27%; touch-action:pan-y; cursor:crosshair; }
+  .lamp img{ display:block; width:100%; height:auto; -webkit-user-drag:none; user-select:none; }
+  .lamp > img{ mix-blend-mode:lighten; }
+  .lamp-real{ position:absolute; inset:0; background:var(--black);
+    -webkit-mask-image:radial-gradient(circle at var(--x) var(--y),#000 calc(var(--s)*.55),transparent var(--s));
+    mask-image:radial-gradient(circle at var(--x) var(--y),#000 calc(var(--s)*.55),transparent var(--s)); }
+  .lamp-btn{ background:none; border:0; border-bottom:1px solid var(--champagne); color:var(--champagne-light); font:400 16px 'Josefin Sans',sans-serif; min-height:44px; padding:6px 2px; cursor:pointer; }
+  .lamp-btn:focus-visible{ outline:2px solid var(--champagne-light); outline-offset:4px; }
+  .lamp-btn .b, .lamp-btn[aria-pressed="true"] .a{ display:none; }
+  .lamp-btn[aria-pressed="true"] .b{ display:inline; }
+  .approach-points{ display:grid; gap:34px; }
+  .approach-points h3{ font-family:'Cormorant Garamond', serif; font-size:23px; font-weight:400; line-height:1.25; color:var(--ivory); }
+  .approach-points p{ color:var(--bone); font-size:15px; line-height:1.65; margin-top:6px; }
+  @media(max-width:1000px){
+    .approach-grid{ grid-template-columns:minmax(0,1fr); }
+    .approach-ring{ max-width:620px; margin:0 auto; width:100%; }
+    .approach-points{ margin-top:28px; }
   }
-  @media(max-width:760px){ .approach-points{ grid-template-columns:1fr; gap:36px; } }
-  .approach-points .num{
-    font-family:'Cormorant Garamond', serif; font-size:14px; color:var(--champagne);
-    letter-spacing:0.2em; display:block; margin-bottom:14px;
-  }
-  .approach-points h3{ font-family:'Cormorant Garamond', serif; font-size:21px; font-weight:400; color:var(--ivory); margin-bottom:10px; }
-  .approach-points p{ color:var(--bone); font-size:14px; line-height:1.7; }
 
   /* ---------- PORTFOLIO (facet reveal signature) ---------- */
   .portfolio{ background:var(--ivory-2); }
@@ -664,25 +674,29 @@
 </section>
 
 <section class="approach" id="approach">
-  <div class="wrap">
-    <div class="section-head reveal">
+  <div class="wrap approach-grid">
+    <div class="approach-head reveal">
       <span class="eyebrow" data-sk="Náš prístup" data-en="Our Approach">Náš prístup</span>
-      <h2 class="serif" data-sk="Nie kolekcia. Váš jediný šperk." data-en="Not a collection. Your one piece.">Nie kolekcia. Váš jediný šperk.</h2>
+      <h2 class="serif"><span data-sk="Nie kolekcia." data-en="Not a collection.">Nie kolekcia.</span> <span data-sk="Váš jediný šperk." data-en="Your one piece.">Váš jediný šperk.</span></h2>
       <p data-sk="Nevytvárame šperky do zásoby. Každý kúsok navrhujeme a vyrábame individuálne, presne pre jedného klienta." data-en="We don't make jewelry to sit in stock. Every piece is designed and made individually, for one client at a time.">Nevytvárame šperky do zásoby. Každý kúsok navrhujeme a vyrábame individuálne, presne pre jedného klienta.</p>
+    </div>
+    <div class="approach-ring reveal">
+      <div class="lamp">
+        <img src="images/approach/sketch.webp" alt="Kresba prsteňa zlatou linkou" width="1100" height="1100" loading="lazy" decoding="async">
+        <div class="lamp-real"><img src="images/approach/ring.webp" alt="Hotový prsteň so smaragdom a diamantmi" width="1100" height="1100" loading="lazy" decoding="async"></div>
+      </div>
+      <button class="lamp-btn" type="button" aria-pressed="false"><span class="a" data-sk="Ukázať celý šperk" data-en="Show the finished piece">Ukázať celý šperk</span><span class="b" data-sk="Späť ku kresbe" data-en="Back to the sketch">Späť ku kresbe</span></button>
     </div>
     <div class="approach-points reveal">
       <div>
-        <span class="num">01</span>
         <h3 data-sk="Váš návrh, nie katalóg" data-en="Your design, not a catalog">Váš návrh, nie katalóg</h3>
         <p data-sk="Vychádzame z vášho príbehu a predstáv, nie z hotovej ponuky na sklade." data-en="We start from your story and vision, not a ready-made stock offering.">Vychádzame z vášho príbehu a predstáv, nie z hotovej ponuky na sklade.</p>
       </div>
       <div>
-        <span class="num">02</span>
         <h3 data-sk="Jeden šperk, jeden klient" data-en="One piece, one client">Jeden šperk, jeden klient</h3>
         <p data-sk="Kým pracujeme na vašom šperku, venujeme sa výhradne jemu — nie desiatkam kusov naraz." data-en="While we work on your piece, we give it our full attention — not one of dozens made at once.">Kým pracujeme na vašom šperku, venujeme sa výhradne jemu — nie desiatkam kusov naraz.</p>
       </div>
       <div>
-        <span class="num">03</span>
         <h3 data-sk="S vami na každom kroku" data-en="With you at every step">S vami na každom kroku</h3>
         <p data-sk="Od prvého náčrtu po finálne osadenie kameňa rozhodujete o každom detaile spolu s nami." data-en="From the first sketch to the final stone setting, you decide every detail alongside us.">Od prvého náčrtu po finálne osadenie kameňa rozhodujete o každom detaile spolu s nami.</p>
       </div>
@@ -912,6 +926,46 @@
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* Náš prístup: svetlo odhaľuje hotový šperk pod kresbou */
+  (function(){
+    var L=document.querySelector('.lamp'), b=document.querySelector('.lamp-btn');
+    if(!L||!b) return;
+    var raf, on=false, used=false, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function at(x,y){ L.style.setProperty('--x',x+'%'); L.style.setProperty('--y',y+'%'); }
+    function size(to,ms){
+      cancelAnimationFrame(raf);
+      if(still){ L.style.setProperty('--s',to+'%'); return; }
+      var a=parseFloat(getComputedStyle(L).getPropertyValue('--s')), t0;
+      raf=requestAnimationFrame(function k(t){
+        t0=t0||t; var u=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-u,3);
+        L.style.setProperty('--s',a+(to-a)*e+'%');
+        if(u<1) raf=requestAnimationFrame(k);
+      });
+    }
+    function move(e){
+      used=true; if(on) return;
+      var r=L.getBoundingClientRect();
+      at((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100);
+    }
+    L.addEventListener('pointermove',move);
+    L.addEventListener('pointerdown',move);
+    b.addEventListener('click',function(){
+      used=true; on=!on; b.setAttribute('aria-pressed',on); size(on?190:27,on?1100:700);
+    });
+    if(still||!('IntersectionObserver' in window)) return;
+    var o=new IntersectionObserver(function(e){
+      if(!e[0].isIntersecting) return;
+      o.disconnect(); var t0;
+      requestAnimationFrame(function k(t){
+        if(used) return;
+        t0=t0||t; var u=Math.min(1,(t-t0)/4200), q=u*u*(3-2*u);
+        at(22+40*q, 42+Math.sin(q*Math.PI)*26-12*q);
+        if(u<1) requestAnimationFrame(k);
+      });
+    },{threshold:.5});
+    o.observe(L);
+  })();
 
   // Smooth anchor scroll offset for fixed header
   document.querySelectorAll('a[href^="#"]').forEach(a=>{
